@@ -1,4 +1,7 @@
 #![cfg_attr(feature = "loop_match", feature(loop_match))]
+#![cfg_attr(feature = "indirect_branch", feature(loop_match))]
+#![allow(unreachable_patterns)]
+#![allow(incomplete_features)]
 
 fn main() {
     for _ in 0..100000 {
@@ -264,6 +267,7 @@ fn autolink_email(s: &[u8]) -> Option<usize> {
     #[cfg_attr(feature = "loop_match", loop_match)]
     loop {
         yystate = 'blk: {
+            #[cfg_attr(feature = "indirect_branch", indirect_branch)]
             match yystate {
                 S0 => {
                     yych = unsafe {
